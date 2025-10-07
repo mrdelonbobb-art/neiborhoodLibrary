@@ -1,27 +1,62 @@
 package com.pluralsight;
 
 public class Book {
-    public static void main(String[] args) {
-        Book[] books = new Book[20];
-        Book [0] = new Book ("The Bible" );
-        Book [1]=new Book ("The Quran");
-        Book [2]=new Book ("The Little Red Book");
-        Book [3]=new Book("Don Quixote");
-        Book [4]=new Book("Selected Articles of Chairman Mao");
-        Book [5]=new Book("A Tale of Two Cities");
-        Book [6]=new Book("The Lord of the Rings");
-        Book [7]=new Book("Scouting for Girls");
-        Book [8]=new Book("The Book of Mormon");
-        Book [9]=new Book("The Little Prince ");
-        Book [10]=new Book("Harry Potter and the Sorcerer's Stone");
-        Book [11]=new Book('The Truth that Leads to Eternal Life");
-        Book [12]=new Book("Alice in Wonderland");
-        Book [13]=new Book("Dream of the Red Chamber");
-        Book [14]=new Book("The Lion, the Witch and the Wardrobe");
-        Book [15]=new Book("The Da Vinci Code" );
-        Book [16]=new Book("Think and Grow Rich ");
-        Book [17]=new Book("Harry Potter and the Chamber of Secrets");
-        Book [18]=new Book("The Hobbit");
-        Book [19]=new Book("And Then There Were None ");
+    private int id;
+    private String isbn;
+    private String title;
+    private boolean isCheckedOut;
+    private String checkedOutTo;
+
+    public Book(int id, String isbn, String title) {
+        this.id = id;
+        this.isbn = isbn;
+        this.title = title;
+        this.isCheckedOut = false;
+        this.checkedOutTo = "";
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public String getIsbn() {
+        return isbn;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public boolean isCheckedOut() {
+        return isCheckedOut;
+    }
+
+    public String getCheckedOutTo() {
+        return checkedOutTo;
+    }
+
+    public void checkOut(String name) {
+        isCheckedOut = true;
+        checkedOutTo = name;
+    }
+
+    public void checkIn() {
+        isCheckedOut = false;
+        checkedOutTo = "";
+    }
+
+    @Override
+    public String toString() {
+        return id + " | " + isbn + " | " + title;
+    }
+
+    public String toStringCheckedOut() {
+        return id + " | " + isbn + " | " + title + " | Checked out to: " + checkedOutTo;
     }
 }
+
+
+
+
+
+
