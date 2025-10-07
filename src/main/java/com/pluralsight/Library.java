@@ -62,7 +62,7 @@ public class Library {
     }
 
     private static void showAvailableBooks(Scanner scanner, ArrayList<Book> books) {
-        System.out.println("\n--- Available Books ---");
+        System.out.println("\n-- Available Books --");
         boolean anyAvailable = false;
         for (Book book : books) {
             if (!book.isCheckedOut()) {
@@ -97,7 +97,7 @@ public class Library {
     }
 
     private static void showCheckedOutBooks(Scanner scanner, ArrayList<Book> books) {
-        System.out.println("\n--- Checked Out Books ---");
+        System.out.println("\n-- Checked Out Books --");
         boolean anyCheckedOut = false;
         for (Book book : books) {
             if (book.isCheckedOut()) {
